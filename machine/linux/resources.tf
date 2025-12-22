@@ -21,8 +21,13 @@ data "aws_availability_zones" "zones" {
   all_availability_zones = true
 
   filter {
-    name   = "group-name"
+    name   = "region-name"
     values = [var.aws_region]
+  }
+
+  filter {
+    name   = "zone-type"
+    values = ["availability-zone"]
   }
 }
 
