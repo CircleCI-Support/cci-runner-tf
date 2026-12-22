@@ -5,8 +5,8 @@ terraform {
       version = ">= 5.47.0"
     }
     circleci = {
-      source  = "kelvintaywl/circleci"
-      version = "1.0.1"
+      source  = "CircleCI-Public/circleci"
+      version = "~> 0.5"
     }
   }
 }

@@ -21,6 +21,11 @@ variable "num_machines" {
   description = "Fleet size (number of instances)"
 }
 
+variable "organization_id" {
+  type        = string
+  description = "CircleCI organization ID that owns the runner resource class"
+}
+
 variable "runner_resource_class" {
   type        = string
   description = "CircleCI Runner resource-class name (e.g., acmeorg/machine-runner-aws-lightsail)"

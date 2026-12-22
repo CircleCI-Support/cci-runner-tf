@@ -1,5 +1,9 @@
 terraform {
   required_providers {
+    circleci = {
+      source  = "CircleCI-Public/circleci"
+      version = "~> 0.5"
+    }
     aws = {
       source  = "hashicorp/aws"
       version = "5.57.0"
@@ -18,7 +22,9 @@ provider "circleci" {
 }
 
 module "machine3_runners" {
-  source = "git::https://github.com/kelvintaywl-cci/run.git//machine/linux"
+  source = "git::https://github.com/CircleCI-Support/cci-runner-tf.git//machine/linux"
+
+  organization_id = "00000000-0000-0000-0000-000000000000"
 
   aws_region = "ap-northeast-1"
   aws_tags = {

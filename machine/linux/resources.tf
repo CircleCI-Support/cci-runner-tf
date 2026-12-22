@@ -1,15 +1,17 @@
 resource "circleci_runner_resource_class" "machine_linux" {
   # only create if there is no existing Runner token passed in.
-  count          = length(var.runner_token) == 0 ? 1 : 0
-  resource_class = var.runner_resource_class
-  description    = var.runner_resource_class_desc
+  count           = length(var.runner_token) == 0 ? 1 : 0
+  organization_id = var.organization_id
+  resource_class  = var.runner_resource_class
+  description     = var.runner_resource_class_desc
 }
 
 resource "circleci_runner_token" "admin" {
   # only create if there is no existing token passed in.
-  count          = length(var.runner_token) == 0 ? 1 : 0
-  resource_class = length(var.runner_token) == 0 ? circleci_runner_resource_class.machine_linux[0].resource_class : var.runner_resource_class
-  nickname       = "admin"
+  count           = length(var.runner_token) == 0 ? 1 : 0
+  organization_id = var.organization_id
+  resource_class  = length(var.runner_token) == 0 ? circleci_runner_resource_class.machine_linux[0].resource_class : var.runner_resource_class
+  nickname        = "admin"
 }
 
 resource "aws_lightsail_key_pair" "key_pair" {
